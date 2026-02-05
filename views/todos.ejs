@@ -1,0 +1,31 @@
+<% include layout.ejs %>
+
+<section>
+  <form action="/tasks" method="POST">
+    <input name="title" placeholder="New task" required />
+    <input name="description" placeholder="Details (optional)"/>
+    <button type="submit">Add</button>
+  </form>
+
+  <div>
+    <a href="/tasks?status=pending">Pending</a> |
+    <a href="/tasks?status=completed">Completed</a> |
+    <a href="/tasks">All</a>
+  </div>
+
+  <ul>
+    <% tasks.forEach(t => { %>
+      <li>
+        <strong><%= t.title %></strong> - <%= t.status %>
+        <form action="/tasks/<%= t._id %>/status" method="POST" style="display:inline;">
+          <select name="status">
+            <option value="pending" <%= t.status === 'pending' ? 'selected' : '' %>>Pending</option>
+            <option value="completed" <%= t.status === 'completed' ? 'selected' : '' %>>Completed</option>
+            <option value="deleted" <%= t.status === 'deleted' ? 'selected' : '' %>>Deleted</option>
+          </select>
+          <button type="submit">Set</button>
+        </form>
+      </li>
+    <% }) %>
+  </ul>
+</section>
